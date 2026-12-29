@@ -148,6 +148,7 @@ footer{position:relative;background:linear-gradient(180deg,#ff7fae,#ffb0cd);over
 footer .scr{font-size:clamp(58px,14.5vw,184px);line-height:.92;color:#fff;text-shadow:0 .035em 0 #a3164a,.02em .02em 0 #a3164a;transform:rotate(-3deg);text-wrap:balance}
 footer .m{position:relative;z-index:3;margin-top:clamp(40px,6.5vw,92px);font-size:19px;font-weight:500}
 .mail{font-size:clamp(20px,4.6vw,34px);font-weight:700;margin:6px 0 18px;overflow-wrap:anywhere}
+footer .ask{font-size:clamp(22px,2.6vw,32px);font-weight:600;line-height:1.25;margin-bottom:18px;text-wrap:balance}footer .em{font-size:15px;margin-top:18px}footer .em a{overflow-wrap:anywhere}
 footer .c{width:clamp(230px,32vw,360px);height:auto;margin:26px auto 0}
 
 @media(max-width:700px){
@@ -203,7 +204,7 @@ header{min-height:0;padding:12px 14px 26px}h1{width:calc(100% + 14px);margin-inl
 <div class="cities" id="cities"></div>
 <div class="nx"><div class="t"><h3>Filmed, but not here yet?</h3>
 <p>Then you’re going in my vlog! It’s free, because this is my hobby. Follow along to see your feature. Know a spot in Florida I should visit next? Tell me!</p>
-<a class="btn" href="https://www.instagram.com/trsh_nc/">Say hi on Instagram</a></div>
+<a class="btn" href="https://www.instagram.com/trsh_nc/">Message me on Instagram</a></div>
 <img class="c sl" style="--r:12deg" src="axolotl.webp" width="443" height="338" alt="A smiling pink axolotl"></div></div></section>
 <section class="num" id="num"><div class="sc" style="--c:#1f4519"></div><div class="in">
 <div class="big" id="big">628K</div>
@@ -271,7 +272,7 @@ header{min-height:0;padding:12px 14px 26px}h1{width:calc(100% + 14px);margin-inl
 <li><a class="btn" href="https://www.tiktok.com/@trishopia_twin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v12.200a4 4 0 1 1-4-4M14 3c.3 3 2.200 4.800 5 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>TikTok</a></li>
 </ul></div></div></section>
 <footer><div class="sc" style="--c:#ff7fae"></div><p class="scr">Life happens. Make it a good story.</p>
-<div class="m"><p>Want to make something together, or have a project or idea in mind? Email me!</p><p class="mail"><a href="mailto:trishopia.pod@gmail.com">trishopia.pod@gmail.com</a></p><button class="btn" id="copy">Copy email</button></div>
+<div class="m"><p class="ask">Got a fun idea? Let’s make it together!</p><a class="btn" href="https://www.instagram.com/trsh_nc/">Message me on Instagram</a><p class="em">Email works too: <a href="mailto:trishopia.pod@gmail.com">trishopia.pod@gmail.com</a></p></div>
 <img class="c sl" style="--r:-10deg" src="chibi-wink.webp" width="673" height="925" alt="Chibi Trish winking and making a peace sign"></footer>
 <script>{
 const $=i=>document.getElementById(i),R=document.documentElement,rm=matchMedia('(prefers-reduced-motion: reduce)');
@@ -336,5 +337,4 @@ const uniq=a=>[...new Set(a)],on2=u=>['Instagram','YouTube','TikTok','Facebook']
 const row=(n,u)=>`<li><a href="${u}" title="Opens ${on2(u)}">${n.replace(/&/g,'&amp;')}<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14L15 5M7.500 5H15v7.500" fill="none" stroke="#d61f62" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>`;
 $('cities').innerHTML=uniq(PLACES.map(area)).map(a=>`<h3>${a}</h3>`+uniq(PLACES.filter(p=>area(p)==a).map(p=>p[2])).sort().map(c=>`<div><h4>${c}</h4><ul>${PLACES.filter(p=>area(p)==a&&p[2]==c).map(p=>typeof p[4]=='string'?row(p[3],p[4]):`<li><details><summary>${p[3]}<b>${p[4].length}</b></summary><ul>${p[4].map(q=>row(...q)).join('')}</ul></details></li>`).join('')}</ul></div>`).join('')).join('');
 $('hl').onclick=e=>{const d=e.target.closest('li div');if(d&&on)d.animate([{},{transform:'translateY(-26px) rotate(-9deg) scale(1.06)'},{transform:'rotate(8deg) scale(1.03)'},{}],{duration:560,easing:'ease-in-out'})};
-$('copy').onclick=async()=>{const b=$('copy');try{await navigator.clipboard.writeText('trishopia.pod@gmail.com');b.textContent='Copied!'}catch{b.textContent='Press and hold the address to copy'}};
 }</script></body></html>
